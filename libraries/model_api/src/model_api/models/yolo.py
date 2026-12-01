@@ -704,12 +704,12 @@ class YoloV3ONNX(DetectionModel):
             out_scores.append(scores[tuple(idx_[1:])])
             out_boxes.append(boxes[idx_[2]])
 
-        _boxes = np.stack(out_boxes) if out_boxes else np.empty((0, 4), dtype=np.float32)
-        x_mins = _boxes[:, 1]
-        y_mins = _boxes[:, 0]
-        x_maxs = _boxes[:, 3]
-        y_maxs = _boxes[:, 2]
-        _boxes = np.stack((x_mins, y_mins, x_maxs, y_maxs)).T
+        boxes_ = np.stack(out_boxes) if out_boxes else np.empty((0, 4), dtype=np.float32)
+        x_mins = boxes_[:, 1]
+        y_mins = boxes_[:, 0]
+        x_maxs = boxes_[:, 3]
+        y_maxs = boxes_[:, 2]
+        boxes_ = np.stack((x_mins, y_mins, x_maxs, y_maxs)).T
         mask = np.array(out_scores) > self.params.confidence_threshold
 
         if mask.size == 0:
@@ -719,22 +719,22 @@ class YoloV3ONNX(DetectionModel):
                 scores=np.empty((0,), dtype=np.float32),
             )
 
-        _classes, _scores, _boxes = (
+        classes, scores_, boxes_ = (
             np.array(out_classes)[mask],
             np.array(out_scores)[mask],
-            _boxes[mask],
+            boxes_[mask],
         )
 
         keep_nms = self._calculate_nms(
-            boxes=_boxes,
-            scores=_scores,
-            labels=_classes,
+            boxes=boxes_,
+            scores=scores_,
+            labels=classes,
         )
 
         return DetectionResult(
-            bboxes=_boxes[keep_nms],
-            labels=_classes[keep_nms],
-            scores=_scores[keep_nms],
+            bboxes=boxes_[keep_nms],
+            labels=classes[keep_nms],
+            scores=scores_[keep_nms],
         )
 
 
@@ -760,7 +760,7 @@ class YOLOv5(DetectionModel):
         parameters = super().parameters()
         parameters["pad_value"].update_default_value(114)
         parameters["resize_type"].update_default_value("fit_to_window_letterbox")
-        parameters["reverse_input_channels"].update_default_value(True)  # noqa: FBT003 TODO: refactor this piece of code
+        parameters["reverse_input_channels"].update_default_value(default_value=True)
         parameters["scale_values"].update_default_value([255.0])
         parameters["confidence_threshold"].update_default_value(0.25)
         parameters["nms_execute"].update_default_value(default_value=True)
