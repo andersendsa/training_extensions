@@ -27,8 +27,8 @@ from typing import TYPE_CHECKING, ClassVar, cast
 
 import numpy as np
 
-from getitrack.algorithms._camera_motion import CameraMotionTracker
 from getitrack.algorithms.configs.botsort import BotSortConfig
+from getitrack.core._camera_motion import CameraMotionTracker
 from getitrack.core.registry import register_algorithm
 from getitrack.matching import fuse_appearance_cost, fuse_score, linear_assignment
 from getitrack.reid.gallery import AppearanceGallery

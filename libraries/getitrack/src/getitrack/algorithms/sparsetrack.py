@@ -8,9 +8,9 @@ from typing import ClassVar, cast
 
 import numpy as np
 
-from getitrack.algorithms._camera_motion import CameraMotionTracker
 from getitrack.algorithms.bytetrack import _subset
 from getitrack.algorithms.configs.sparsetrack import SparseTrackConfig
+from getitrack.core._camera_motion import CameraMotionTracker
 from getitrack.core.detection import Detections
 from getitrack.core.registry import register_algorithm
 
